@@ -1,52 +1,53 @@
-# Iris Classification – Productionized KNN Model
+# 🌸 Iris Classification using K-Nearest Neighbors (KNN)
 
-This project converts an exploratory Jupyter notebook into clean, reusable, production-style Python code for classifying Iris flower species.
+A production-ready machine learning project that demonstrates how to **train, evaluate, and deploy a KNN classification model** using the famous **Iris dataset**.
 
-The original notebook performed exploratory data analysis, duplicate removal, outlier handling, Logistic Regression training, KNN model selection, model evaluation, and manual prediction. This version organizes the same workflow into modular Python files that are easier to maintain, test, and upload to GitHub.
-
----
-
-## Project Objective
-
-Build a machine learning classification pipeline that predicts the Iris species using flower measurements:
-
-- Sepal length
-- Sepal width
-- Petal length
-- Petal width
-
-The primary production model is **K-Nearest Neighbors (KNN)**. Logistic Regression is also included as an optional model for comparison.
+This project converts exploratory notebook-based ML work into a **modular, reusable, and scalable Python codebase**.
 
 ---
 
-## Project Structure
+## 🚀 Project Overview
+
+This project solves a **multi-class classification problem**:
+
+> Predict the species of an Iris flower based on its features:
+
+* Sepal Length
+* Sepal Width
+* Petal Length
+* Petal Width
+
+---
+
+## 🧠 Machine Learning Algorithm
+
+* **K-Nearest Neighbors (KNN)**
+* Distance-based classification
+* Non-parametric supervised learning algorithm
+
+---
+
+## 📁 Project Structure
 
 ```text
 iris-knn-production/
 │
-├── notebooks/
-│   └── iris_knn_exploration.ipynb
+├── src/iris_classifier/        # Core ML modules
+│   ├── preprocess.py           # Data preprocessing
+│   ├── train_model.py          # Model training logic
+│   ├── predict_model.py        # Prediction logic
 │
-├── src/
-│   └── iris_classifier/
-│       ├── __init__.py
-│       ├── config.py
-│       ├── data_loader.py
-│       ├── preprocessing.py
-│       ├── model.py
-│       ├── evaluation.py
-│       ├── visualization.py
-│       ├── train.py
-│       └── predict.py
-│
-├── data/
-│   └── raw/
-│
-├── models/
+├── notebooks/                  # Original notebook (for reference)
+│   └── iris_classification.ipynb
 │
 ├── outputs/
-│   ├── plots/
-│   └── reports/
+│   ├── models/                 # Saved trained models
+│   │   └── knn_model.pkl
+│   ├── plots/                  # Visualizations (future use)
+│   └── reports/                # Evaluation reports
+│
+├── train.py                    # Training entry point
+├── predict.py                  # Prediction entry point
 │
 ├── requirements.txt
 ├── .gitignore
@@ -55,164 +56,153 @@ iris-knn-production/
 
 ---
 
-## Workflow
+## ⚙️ Tech Stack
 
-The production pipeline follows these steps:
-
-1. Load dataset
-2. Validate required columns
-3. Remove duplicate rows
-4. Handle SepalWidthCm outliers
-5. Split features and target
-6. Create train-test split
-7. Train KNN or Logistic Regression model
-8. Evaluate model accuracy and confusion matrix
-9. Save trained model
-10. Generate prediction from command line
+* Python 3.x
+* NumPy
+* Pandas
+* Scikit-learn
+* Joblib (for model persistence)
 
 ---
 
-## Setup Instructions
+## 🔬 Workflow
 
-### 1. Create a virtual environment
+### 1️⃣ Data Loading
+
+* Load Iris dataset from `sklearn.datasets`
+
+### 2️⃣ Data Preprocessing
+
+* Feature selection
+* Train-test split
+* Feature scaling (if applied)
+
+### 3️⃣ Model Training
+
+* Train KNN model using training data
+* Choose number of neighbors (k)
+
+### 4️⃣ Model Evaluation
+
+* Evaluate using accuracy and confusion matrix
+
+### 5️⃣ Model Persistence
+
+* Save trained model using `joblib`
+
+### 6️⃣ Prediction
+
+* Load saved model
+* Predict class for new input data
+
+---
+
+## 📦 Installation
+
+### Clone repository
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+git clone https://github.com/your-username/ML-KNN-IRIS-PROJECT.git
+cd ML-KNN-IRIS-PROJECT
 ```
 
-### 2. Install dependencies
+### Create virtual environment
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Make the source package available
-
-From the project root, run:
-
-```bash
-export PYTHONPATH=src
-```
-
-On Windows PowerShell:
-
-```powershell
-$env:PYTHONPATH="src"
-```
-
 ---
 
-## Train the Model
+## ▶️ How to Run
 
-By default, the project uses the built-in Iris dataset from scikit-learn.
-
-```bash
-python src/iris_classifier/train.py
-```
-
-Train KNN with a specific K value:
+### Train the model
 
 ```bash
-python src/iris_classifier/train.py --model-type knn --k 2
+python train.py
 ```
 
-Train Logistic Regression:
+Output:
 
-```bash
-python src/iris_classifier/train.py --model-type logistic_regression
-```
-
-Use your own `iris.csv` file:
-
-```bash
-python src/iris_classifier/train.py --data-path data/raw/iris.csv
-```
-
-Expected CSV columns:
+* Model is trained
+* Saved to:
 
 ```text
-SepalLengthCm
-SepalWidthCm
-PetalLengthCm
-PetalWidthCm
-Species
+outputs/models/knn_model.pkl
 ```
 
 ---
 
-## Predict Species
-
-After training, run:
+### Run prediction
 
 ```bash
-python src/iris_classifier/predict.py \
-  --sepal-length 5.1 \
-  --sepal-width 3.5 \
-  --petal-length 1.4 \
-  --petal-width 0.2
+python predict.py
 ```
 
-Example output:
+Output example:
 
 ```text
-Predicted species: setosa
+Predicted class: [0]
 ```
 
 ---
 
-## Outputs
+## 🧪 Sample Input
 
-After training, the project generates:
-
-```text
-models/iris_knn_model.joblib
-outputs/reports/metrics.json
-outputs/reports/confusion_matrix.csv
-outputs/plots/k_selection_plot.png
+```python
+[5.1, 3.5, 1.4, 0.2]
 ```
 
----
+Represents:
 
-## Original Notebook Logic Converted
-
-| Notebook Step | Production Code |
-|---|---|
-| Load CSV | `data_loader.py` |
-| Clean duplicates/outliers | `preprocessing.py` |
-| Train Logistic Regression/KNN | `model.py` |
-| Evaluate accuracy/confusion matrix | `evaluation.py` |
-| Plot K-value accuracy | `visualization.py` |
-| Manual prediction input | `predict.py` |
+* Sepal Length
+* Sepal Width
+* Petal Length
+* Petal Width
 
 ---
 
-## Skills Demonstrated
+## 📊 Model Output
 
-- Machine Learning pipeline design
-- KNN classification
-- Logistic Regression comparison
-- Data preprocessing
-- Model evaluation
-- Modular Python coding
-- CLI-based training and prediction
-- GitHub-ready ML project structure
+| Class | Species    |
+| ----- | ---------- |
+| 0     | Setosa     |
+| 1     | Versicolor |
+| 2     | Virginica  |
 
 ---
 
-## Future Improvements
 
-- Add unit tests
-- Add MLflow experiment tracking
-- Add FastAPI prediction endpoint
-- Add Streamlit UI
-- Add Dockerfile
-- Add GitHub Actions CI workflow
+## 💼 Why This Project Matters
+
+This project demonstrates:
+
+* Modular and maintainable ML architecture
+* Model persistence and reuse
+* Real-world ML engineering practices
 
 ---
 
-## Author
+## 👨‍💻 Author
 
-**Your Name**
+**Tarun Narula**
 
-QA Automation Engineer transitioning into Machine Learning and GenAI.
+* QA Automation Lead transitioning into Machine Learning & GenAI
+* Focus: Intelligent automation and applied ML systems
+
+
+---
+
+## ⭐ If you found this useful
+
+Give this repo a ⭐ and connect on LinkedIn!
+
+---
